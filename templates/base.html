@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BioSignal Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body>
+{% block hero %}{% endblock %}
+<div class="wrap">
+{% block nav %}
+<nav class="site-nav">
+  <a class="brand" href="{{ url_for('index') }}">BioSignal<i>Lab</i></a>
+  <a href="{{ url_for('pricing') }}">Pricing</a>
+  {% if user %}<a href="{{ url_for('dashboard') }}">Dashboard</a><a href="{{ url_for('logout') }}">Log out</a>
+  {% else %}<a href="{{ url_for('login') }}">Log in</a><a class="btn" href="{{ url_for('register') }}">Sign up</a>{% endif %}
+</nav>
+{% endblock %}
+{% with msgs = get_flashed_messages() %}{% for m in msgs %}<div class="notice">{{ m }}</div>{% endfor %}{% endwith %}
+{% block body %}{% endblock %}
+<footer><a href="{{ url_for('disclaimer') }}">Disclaimer</a>. For research and education only, not for diagnosis.</footer>
+</div></body></html>

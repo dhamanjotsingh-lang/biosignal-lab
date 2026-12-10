@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block body %}
+<section class="section"><h2>New analysis</h2>
+{% if paid %}<p>You're on Pro, so analyses are unlimited.</p>
+{% else %}<p>{{ used }} of {{ limit }} free analyses used this month. <a href="{{ url_for('pricing') }}">Upgrade to Pro</a></p>
+<div class="usage"><i style="width:{{ (used / limit * 100) | round | int if used < limit else 100 }}%"></i></div>{% endif %}
+<form method="post" enctype="multipart/form-data" style="max-width:560px">
+  <label class="drop" id="drop"><span id="dropText"><b>Choose a CSV file</b><small>The last numeric column is analyzed. Maximum 10 MB.</small></span>
+    <input type="file" name="file" accept=".csv" required id="file"></label>
+  <label style="max-width:240px">Sampling rate (Hz)<input type="number" step="any" name="fs" value="360" required></label>
+  <button>Analyze signal</button>
+</form></section>
+<script>
+document.getElementById('file').addEventListener('change',function(){
+  if(this.files[0]) document.getElementById('dropText').innerHTML='<b>'+this.files[0].name.replace(/</g,'&lt;')+'</b><small>Ready to analyze</small>';
+});
+</script>{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<section class="section"><h2>Pricing</h2>
+<div class="plans">
+  <div class="plan"><h3>Free</h3><div class="price">$0</div><ul><li>3 analyses per month</li><li>Full HRV metrics</li></ul>
+    {% if not user %}<a class="btn ghost" href="{{ url_for('register') }}">Sign up</a>{% endif %}</div>
+  <div class="plan pro"><h3>Pro</h3><div class="price">$19<small> per month</small></div><ul><li>Unlimited analyses</li><li>Priority support</li></ul>
+    {% if stripe_ready and user %}<form method="post" action="{{ url_for('checkout') }}"><button>Upgrade to Pro</button></form>
+    {% elif not user %}<a class="btn" href="{{ url_for('register') }}">Sign up to upgrade</a>
+    {% else %}<p><i>Payments aren't set up yet. See the README.</i></p>{% endif %}</div>
+</div></section>{% endblock %}

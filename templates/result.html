@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<section class="section"><h2>Results</h2>
+<p>Analyzed column: <b>{{ col }}</b></p>
+{% if metrics["Signal quality (% valid RR)"] < 90 %}<div class="notice">Signal quality is low, so these numbers may be unreliable. Check the sampling rate and look for noisy sections.</div>{% endif %}
+<img class="plot" src="data:image/png;base64,{{ plot }}" alt="Raw and filtered signal with detected R-peaks">
+<dl class="tiles">
+{% for k, v in metrics.items() %}<div class="tile {{ 'big' if k == 'Mean HR (bpm)' else '' }}"><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}
+</dl>
+<a class="btn" href="{{ url_for('dashboard') }}">Analyze another file</a></section>{% endblock %}

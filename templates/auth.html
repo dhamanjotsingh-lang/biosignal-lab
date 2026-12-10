@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<section class="section"><h2>{{ title }}</h2>
+<form method="post" class="panel">
+<label>Email<input type="email" name="email" autocomplete="email" required></label>
+<label>Password<input type="password" name="password" minlength="8" autocomplete="current-password" required></label>
+<button>{{ title }}</button></form>
+<p>{% if title == 'Log in' %}New here? <a href="{{ url_for('register') }}">Create an account</a>.{% else %}Already registered? <a href="{{ url_for('login') }}">Log in</a>.{% endif %}</p>
+</section>{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block nav %}{% endblock %}
+{% block hero %}
+<header class="hero"><div class="wrap" style="display:block;padding:0 1.5rem">
+  <nav class="site-nav" style="padding:1.1rem 0">
+    <a class="brand" href="{{ url_for('index') }}">BioSignal<i>Lab</i></a>
+    <a href="{{ url_for('pricing') }}">Pricing</a>
+    {% if user %}<a href="{{ url_for('dashboard') }}">Dashboard</a><a href="{{ url_for('logout') }}">Log out</a>
+    {% else %}<a href="{{ url_for('login') }}">Log in</a><a class="btn" href="{{ url_for('register') }}">Sign up</a>{% endif %}
+  </nav>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:3rem;align-items:center;padding:3rem 0 4.5rem">
+    <div>
+      <h1>Turn a raw ECG file into clean heart-rate data.</h1>
+      <p class="lead">Upload a CSV, enter the sampling rate, and get filtered waveforms, detected beats, and heart rate variability in seconds.</p>
+      <div class="actions"><a class="btn" href="{{ url_for('register') }}">Analyze 3 files free</a><a class="btn ghost" href="{{ url_for('pricing') }}">See pricing</a></div>
+    </div>
+    <div class="monitor" aria-label="Example ECG trace">
+      <svg viewBox="0 0 640 160" role="img" aria-label="Animated ECG trace">
+        <path class="trace" pathLength="1" d="M0 80 h20 q10 -14 20 0 h14 l6 8 l8 -62 l8 74 l6 -20 h20 q14 -22 28 0 h30 h20 q10 -14 20 0 h14 l6 8 l8 -62 l8 74 l6 -20 h20 q14 -22 28 0 h30 h20 q10 -14 20 0 h14 l6 8 l8 -62 l8 74 l6 -20 h20 q14 -22 28 0 h30 h20 q10 -14 20 0 h14 l6 8 l8 -62 l8 74 l6 -20 h20 q14 -22 28 0 h30"/>
+      </svg>
+      <dl><div><dt>Heart rate</dt><dd>70 bpm</dd></div><div><dt>RMSSD</dt><dd>56 ms</dd></div><div><dt>Beats found</dt><dd>70</dd></div></dl>
+    </div>
+  </div>
+</div></header>
+{% endblock %}
+{% block body %}
+<section class="section split">
+  <div><h2>Built for labs without a signal-processing engineer</h2>
+  <p>University labs, sports-science groups, and wellness startups use BioSignal Lab to get consistent HRV numbers without writing filtering code.</p></div>
+  <ul class="facts">
+    <li><b>Filtering</b><span>Band-pass filter removes baseline drift and high-frequency noise.</span></li>
+    <li><b>Beat detection</b><span>R-peaks are found automatically, including on inverted leads.</span></li>
+    <li><b>HRV metrics</b><span>Mean HR, SDNN, RMSSD, pNN50, and a signal-quality score.</span></li>
+  </ul>
+</section>
+{% endblock %}
